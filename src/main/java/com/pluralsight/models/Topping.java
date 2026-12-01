@@ -19,6 +19,7 @@ public abstract class Topping {
     }
 
     //topping decides its own price
+    // abstract method each child that extends this class needs to implement this
     public abstract double getPrice(int size);
 
     @Override
