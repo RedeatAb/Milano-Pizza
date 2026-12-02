@@ -25,7 +25,7 @@ public abstract class Topping {
     @Override
     public String toString(){
         if(extra){
-            return "Extra" + name;
+            return "Extra " + name;
         }
         return name;
     }
