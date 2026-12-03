@@ -94,7 +94,7 @@ public class Pizza implements Priceable {
         String summary = String.format("%s %s crust pizza %s $%.2f%n",  getSizeName() ,crust , stuffedCrust ? "stuffed crust" : " " ,getPrice());
         // map()takes the stream with data type object and transforms into a string format in which the datatype into three separate strings
         // .collect takes all three strings and combines them into one single string
-        summary+=getToppings().stream().map(topping -> String.format( " - %-22s $%.2f%n" , topping , topping.getPrice(size))).collect(Collectors.joining());
+        summary+=getToppings().stream().map(topping -> String.format( " ~ %-22s $%.2f%n" , topping , topping.getPrice(size))).collect(Collectors.joining());
         return summary;
 
     }
