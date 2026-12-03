@@ -3,6 +3,7 @@ package com.pluralsight.models;
 
 import java.time.LocalDateTime;
 import java.util.ArrayList;
+
 public class Order {
     //array list that hold pizza drinks and knots togther
     private ArrayList<Priceable> items;
@@ -34,16 +35,18 @@ public class Order {
         // gets the total sum of the items
         return getItems().stream().mapToDouble(Priceable::getPrice).sum();
     }
+
     // check if the order summary items are pizza
-    public boolean hasPizza(){
-        for(Priceable item: items){
+    public boolean hasPizza() {
+        for (Priceable item : items) {
             // return true if the items is an instance of pizza
-            if(item instanceof Pizza){
+            if (item instanceof Pizza) {
                 return true;
             }
         }
-         return false;
+        return false;
     }
+
     //check if the order items are garlicknots or drinks
     public boolean hasDrinkOrKnots() {
         for (Priceable item : items) {
@@ -54,13 +57,13 @@ public class Order {
         }
         return false;
     }
-        // based on instructions an order with no pizza must at least have drink
-        public boolean isValid(){
-            return hasPizza() || hasDrinkOrKnots();
-        }
-        // getting the summary of our order
+    // order is valid if it has pizza or garlic knots
+    public boolean isValid() {
+        return hasPizza() || hasDrinkOrKnots();
+    }
+    // getting the summary of our order
 
-        public String getSummary(){
+    public String getSummary() {
         String summary = "";
         int number = 1;
         for (Priceable item : items) {

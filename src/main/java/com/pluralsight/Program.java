@@ -22,13 +22,29 @@ public class Program {
 
 
         // testing the  drink and knot feature
-        */
+
 
         Drink drink = new Drink("large", "Cola");
         GarlicKnots knots = new GarlicKnots();
 
         System.out.print(drink.getSummary());
         System.out.print(knots.getSummary());
+
+
+        */
+
+        Order order = new Order();
+        System.out.println("Empty order valid? " + order.isValid());   // false
+
+        Pizza pizza = new Pizza(12, "thin");
+        pizza.addTopping(new Meat("Pepperoni", true));
+        pizza.addTopping(new Cheese("Mozzarella", false));
+        order.addItem(pizza);
+        order.addItem(new Drink("large", "Cola"));
+        order.addItem(new GarlicKnots());
+
+        System.out.println("Valid now? " + order.isValid());          // true
+        System.out.println(order.getSummary());
 
 
 
