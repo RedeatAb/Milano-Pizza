@@ -3,7 +3,7 @@ package com.pluralsight.models;
 public class Drink implements Priceable {
     private String size;
     private String flavor;
-    public Drink(String flavor ,String Size){
+    public Drink(String flavor ,String size){
         this.size = size;
         this.flavor = flavor;
     }
@@ -16,8 +16,11 @@ public class Drink implements Priceable {
         return flavor;
     }
 
+
+
     @Override
     public double getPrice() {
+        //returning the price based on the size of the drink
         if(size.equalsIgnoreCase("small")){
             return 2.00; //small
         }

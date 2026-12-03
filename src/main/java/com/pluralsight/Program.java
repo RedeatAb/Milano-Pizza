@@ -2,6 +2,8 @@ package com.pluralsight;
 import com.pluralsight.models.*;
 public class Program {
     public static void main(String[] args) {
+
+       /*
         //testing the topping feature
         Topping pizza1 = new Meat("Marinara" , false);
         Topping pizza2 = new Meat("Mozzarella" ,true);
@@ -17,6 +19,18 @@ public class Program {
         pizza.setStuffedCrust(true);
 
         System.out.println(pizza.getSummary());
+
+
+        // testing the  drink and knot feature
+        */
+
+        Drink drink = new Drink("large", "Cola");
+        GarlicKnots knots = new GarlicKnots();
+
+        System.out.print(drink.getSummary());
+        System.out.print(knots.getSummary());
+
+
 
     }
 }
