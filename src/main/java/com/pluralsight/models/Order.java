@@ -29,10 +29,50 @@ public class Order {
     }
 
     public double getTotal() {
-        // for every priceable object in this stream  call its getPrice method
-        // return it
+        // for every priceable items pizza garlicknots and drink  object in this stream
+        // call its getPrice method  return  the price
+        // gets the total sum of the items
         return getItems().stream().mapToDouble(Priceable::getPrice).sum();
     }
+    // check if the order summary items are pizza
+    public boolean hasPizza(){
+        for(Priceable item: items){
+            // return true if the items is an instance of pizza
+            if(item instanceof Pizza){
+                return true;
+            }
+        }
+         return false;
+    }
+    //check if the order items are garlicknots or drinks
+    public boolean hasDrinkOrKnots() {
+        for (Priceable item : items) {
+            //return true if the items is an instance of drink or garlicknots
+            if (item instanceof Drink || item instanceof GarlicKnots) {
+                return true;
+            }
+        }
+        return false;
+    }
+        // based on instructions an order with no pizza must at least have drink
+        public boolean isValid(){
+            return hasPizza() || hasDrinkOrKnots();
+        }
+        // getting the summary of our order
+
+        public String getSummary(){
+        String summary = "";
+        int number = 1;
+        for (Priceable item : items) {
+            summary += number + " . " + item.getSummary();
+            number++;
+        }
+        summary += String.format("%nTOTAL: $%.2f%n", getTotal());
+
+        return summary;
+
+    }
+
 }
 
 
