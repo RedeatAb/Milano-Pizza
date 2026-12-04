@@ -18,9 +18,7 @@ public class UserInterface {
         boolean running = true;
 
         while (running) {
-            System.out.println("\n================================");
-            System.out.println("   Welcome to Milano Pizza  ");
-            System.out.println("================================");
+            printBanner();
             System.out.println("1) New Order");
             System.out.println("0) Exit");
 
@@ -34,6 +32,28 @@ public class UserInterface {
         }
         System.out.println("Grazie, for visting Milano Pizza. Ciao!");
     }
+
+        // ===== BANNER (Italian flag colors) =====
+        private void printBanner() {
+            String green = "\u001B[32m";
+            String white = "\u001B[97m";
+            String red = "\u001B[31m";
+            String bold = "\u001B[1m";
+            String reset = "\u001B[0m";
+
+            String flag = green + "█".repeat(18) + white + "█".repeat(18) + red + "█".repeat(18) + reset;
+
+            System.out.println();
+            System.out.println(flag);
+            System.out.println(bold + green + " __  __ _ _                     ____  _              " + reset);
+            System.out.println(bold + green + "|  \\/  (_) | __ _ _ __   ___   |  _ \\(_)__________ _ " + reset);
+            System.out.println(bold + white + "| |\\/| | | |/ _` | '_ \\ / _ \\  | |_) | |_  /_  / _` |" + reset);
+            System.out.println(bold + white + "| |  | | | | (_| | | | | (_) | |  __/| |/ / / / (_| |" + reset);
+            System.out.println(bold + red   + "|_|  |_|_|_|\\__,_|_| |_|\\___/  |_|   |_/___/___\\__,_|" + reset);
+            System.out.println(flag);
+            System.out.println("              Benvenuti! Welcome to Milano Pizza");
+        }
+
     // ===== ORDER SCREEN =====
     private void showOrderScreen() {
         userOrder = new Order();
@@ -100,6 +120,8 @@ public class UserInterface {
             userOrder = null;   // order is done, clear the cart
         }
         return finished;
+
+
     }
 }
 
