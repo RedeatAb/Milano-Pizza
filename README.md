@@ -1,6 +1,6 @@
 # 🍕 Milano Pizza
 
-Milano Pizza is a Java console app that takes pizza orders for a pizza shop. It was built for the **PIZZA-licious Capstone 2** project.
+Milano Pizza is a Java console app that takes pizza orders for a pizza shop. It was built for the **Milano-Pizza** project.
 
 Instead of writing orders on paper, the shop can use this app to build each pizza, add drinks and garlic knots, see the total, and save a receipt.
 
