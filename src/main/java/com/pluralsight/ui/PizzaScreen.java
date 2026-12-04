@@ -2,23 +2,28 @@ package com.pluralsight.ui;
 import com.pluralsight.models.*;
 import java.util.ArrayList;
 
-// The Add Pizza screen: asks every question and returns the finished pizza
+// Walks the customer through making a pizza
+// and hands the finished pizza back to UserInterface to put in the order
 public class PizzaScreen {
+    // the first question: build your own, or start from one of our signature pizzas
     private static final String[] PIZZA_TYPES = {
             "Build your own",
             "Margherita (12\" regular: mozzarella, tomatoes, basil, marinara, olive oil)",
             "Veggie (8\" regular: bell peppers, spinach, olives, onions, marinara, mozzarella)"
     };
+    // the kinds of toppings a customer can add when customizing a signature pizza
     private static final String[] CATEGORIES = {"Meats", "Cheeses", "Other toppings", "Sauces", "Sides"};
-
+    // The only public method
     public Pizza buildPizza() {
-        System.out.println("\n========== ADD A PIZZA ==========");
+        System.out.println("\n========== LA PIZZA==========");
         int type = InputHelper.chooseOption("What would you like?", PIZZA_TYPES, false);
 
         Pizza pizza;
         if (type == 1) {
+            // a fresh pizza, built from scratch
             pizza = buildCustomPizza();
         } else {
+            // a signature pizza comes with its toppings already on.
             if (type == 2) {
                 pizza = new MargheritaPizza();
             } else {
@@ -27,17 +32,18 @@ public class PizzaScreen {
             customizePizza(pizza);
         }
 
-        // stuffed crust is asked for every pizza
+        // every pizza, custom or signature, gets the stuffed crust question
         pizza.setStuffedCrust(InputHelper.readYesNo("Would you like the pizza with stuffed crust?"));
-
+        // show the customer what they made before adding it to the order
         System.out.println("\nYour pizza:");
         System.out.print(pizza.getSummary());
         return pizza;
     }
 
-    // ===== BUILD YOUR OWN =====
+    // asks the questions in the same order
     private Pizza buildCustomPizza() {
         // 1. crust
+       // menus start at 1, arrays start at 0, so we subtract 1
         int crustChoice = InputHelper.chooseOption("Select your crust:", Menu.CRUSTS, false);
         String crust = Menu.CRUSTS[crustChoice - 1];
 
@@ -47,7 +53,8 @@ public class PizzaScreen {
 
         Pizza pizza = new Pizza(size, crust);
 
-        // 3. toppings, one category at a time
+        // Lets the customer pick as many toppings from one group as they like.
+        // After each pick we ask "Extra?", then keep going until they choose 0
         addToppings(pizza, "Meats", Menu.MEATS);
         addToppings(pizza, "Cheeses", Menu.CHEESES);
         addToppings(pizza, "Other toppings", Menu.REGULAR_TOPPINGS);
@@ -71,7 +78,8 @@ public class PizzaScreen {
             System.out.println(topping + " added.");
         }
     }
-    // ===== CUSTOMIZE A SIGNATURE PIZZA =====
+    // shows the pizza so far, then lets the customer add or remove toppings until they're happy
+
     private void customizePizza(Pizza pizza) {
         while (true) {
             System.out.println("\nCurrent pizza:");
@@ -83,6 +91,7 @@ public class PizzaScreen {
             if (choice == 0) {
                 return;
             } else if (choice == 1) {
+                // first ask which group, then show that group's toppings
                 int category = InputHelper.chooseOption("Which kind of topping?", CATEGORIES, false);
                 addToppings(pizza, CATEGORIES[category - 1], getOptionsFor(CATEGORIES[category - 1]));
             } else {
@@ -90,7 +99,7 @@ public class PizzaScreen {
             }
         }
     }
-
+    // takes one topping off the pizza
     private void removeTopping(Pizza pizza) {
         ArrayList<Topping> toppings = pizza.getToppings();
         if (toppings.isEmpty()) {
@@ -98,12 +107,12 @@ public class PizzaScreen {
             return;
         }
 
-        // turn the toppings into a menu: "Extra pepperoni", "mozzarella", ...
+        // turn the toppings into a menu
         String[] names = new String[toppings.size()];
         for (int i = 0; i < toppings.size(); i++) {
             names[i] = toppings.get(i).toString();
         }
-
+        // changed their mind, keep everything
         int choice = InputHelper.chooseOption("Remove which topping? (0 to keep them all)", names, true);
         if (choice == 0) {
             return;
@@ -112,7 +121,7 @@ public class PizzaScreen {
         pizza.removeTopping(name);
         System.out.println(name + " removed.");
     }
-
+    // finds the list of choices for a topping group
     private String[] getOptionsFor(String category) {
         return switch (category) {
             case "Meats" -> Menu.MEATS;
@@ -123,6 +132,7 @@ public class PizzaScreen {
         };
     }
     // Builds the right kind of Topping for the category
+    // Each type knows its own price, so the pizza never has to ask
     private Topping createTopping(String category, String name, boolean extra) {
         return switch (category) {
             case "Meats" -> new Meat(name, extra);
