@@ -25,7 +25,7 @@ public class UserInterface {
             printBanner();
             System.out.println("1) New Order");
             System.out.println("0) Exit");
-
+            // using inputhelper as a method to help combat user entry error
             int choice = InputHelper.readInt("Choose an option: ");
 
             switch (choice) {
