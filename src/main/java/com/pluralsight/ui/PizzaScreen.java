@@ -14,5 +14,46 @@ public class PizzaScreen {
         int size = Menu.SIZES[sizeChoice - 1];
 
         Pizza pizza = new Pizza(size, crust);
+        // 3. toppings, one category at a time
+        addToppings(pizza, "Meats", Menu.MEATS);
+        addToppings(pizza, "Cheeses", Menu.CHEESES);
+        addToppings(pizza, "Other toppings", Menu.REGULAR_TOPPINGS);
+        addToppings(pizza, "Sauces", Menu.SAUCES);
+        addToppings(pizza, "Sides", Menu.SIDES);
+
+        // 4. stuffed crust
+        pizza.setStuffedCrust(InputHelper.readYesNo("Would you like the pizza with stuffed crust?"));
+
+        // 5. show it
+        System.out.println("\nYour pizza:");
+        System.out.print(pizza.getSummary());
+        return pizza;
+    }
+    // Lets the user pick as many toppings from one category as they want
+    private void addToppings(Pizza pizza, String category, String[] options) {
+        while (true) {
+            int choice = InputHelper.chooseOption(category + " (choose one at a time, 0 when done):", options, true);
+            if (choice == 0) {
+                return;   // done with this category
+            }
+
+            String name = options[choice - 1];
+            boolean extra = InputHelper.readYesNo("Extra " + name + "?");
+
+            Topping topping = createTopping(category, name, extra);
+            pizza.addTopping(topping);
+            System.out.println(topping + " added.");
+        }
+    }
+    // Builds the right kind of Topping for the category
+    private Topping createTopping(String category, String name, boolean extra) {
+        return switch (category) {
+            case "Meats" -> new Meat(name, extra);
+            case "Cheeses" -> new Cheese(name, extra);
+            case "Sauces" -> new Sauce(name, extra);
+            case "Sides" -> new Side(name, extra);
+            default -> new RegularTopping(name, extra);
+        };
+    }
 
 }
