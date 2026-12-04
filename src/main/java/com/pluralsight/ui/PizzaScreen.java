@@ -4,6 +4,13 @@ import java.util.ArrayList;
 
 // The Add Pizza screen: asks every question and returns the finished pizza
 public class PizzaScreen {
+    private static final String[] PIZZA_TYPES = {
+            "Build your own",
+            "Margherita (12\" regular: mozzarella, tomatoes, basil, marinara, olive oil)",
+            "Veggie (8\" regular: bell peppers, spinach, olives, onions, marinara, mozzarella)"
+    };
+    private static final String[] CATEGORIES = {"Meats", "Cheeses", "Other toppings", "Sauces", "Sides"};
+
     public Pizza buildPizza() {
         System.out.println("\n========== BUILD YOUR PIZZA ==========");
 
