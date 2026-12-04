@@ -2,12 +2,14 @@ package com.pluralsight.ui;
 //importing all the models
 
 import com.pluralsight.models.*;
+import java.util.ArrayList;
 
 public class UserInterface {
     // creating refrence variables
     private Order userOrder;
     private PizzaScreen pizzaScreen = new PizzaScreen();
     private DrinkScreen drinkScreen = new DrinkScreen();
+    private GarlicKnotsScreen garlicKnotsScreen = new GarlicKnotsScreen();
 
 
     //creating the HomeScreen
@@ -59,8 +61,13 @@ public class UserInterface {
                     System.out.println("Drink added to your order!");
                 }
                 case 3 -> {
-                    userOrder.addItem(new GarlicKnots());
-                    System.out.println("Garlic knots added!");
+                    ArrayList<GarlicKnots> knots = garlicKnotsScreen.buildGarlicKnots();
+                    for (GarlicKnots knot : knots) {
+                        userOrder.addItem(knot);
+                    }
+                    if (!knots.isEmpty()) {
+                        System.out.println(knots.size() + " order(s) of garlic knots added!");
+                    }
                 }
                 case 4 -> ordering = !processCheckout();   // stay here if checkout didn't finish
                 case 0 -> {
