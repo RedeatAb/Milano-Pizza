@@ -10,6 +10,7 @@ public class UserInterface {
     private PizzaScreen pizzaScreen = new PizzaScreen();
     private DrinkScreen drinkScreen = new DrinkScreen();
     private GarlicKnotsScreen garlicKnotsScreen = new GarlicKnotsScreen();
+    private CheckoutScreen checkoutScreen = new CheckoutScreen();
 
 
     //creating the HomeScreen
@@ -90,11 +91,15 @@ public class UserInterface {
         System.out.println("--------------------------------");
     }
 
-    // ===== CHECKOUT (later card) =====
-    // returns true when the order is finished (confirmed or cancelled)
+
+
+// returns true when the order is finished (confirmed or cancelled)
     private boolean processCheckout() {
-        System.out.println("Checkout: coming soon");
-        return false;
+        boolean finished = checkoutScreen.checkout(userOrder);
+        if (finished) {
+            userOrder = null;   // order is done, clear the cart
+        }
+        return finished;
     }
 }
 
