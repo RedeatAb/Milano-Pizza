@@ -22,24 +22,18 @@ public class UserInterface {
             System.out.println("0) Exit");
 
             int choice = readInt("Choose an option: ");
-
             switch (choice) {
-                case 1:
-                    UserOrder = new Order();
-
-                    break;
-                case 0:
-                    System.out.println("Thanks for visiting PIZZA-licious. Goodbye!");
-                    running = false;
-                    break;
-                default:
-                    System.out.println("Invalid option, please choose 1 or 0.");
+                case 1 -> showOrderScreen();
+                case 0 -> running = false;
+                default -> System.out.println("Invalid option, please choose 1 or 0.");
             }
         }
     }
 
     // shows the order screen
     private void showOrderScreen() {
+        //every new order starts with an empty cart
+        UserOrder = new Order();
         boolean ordering = true;
 
         while (ordering) {
