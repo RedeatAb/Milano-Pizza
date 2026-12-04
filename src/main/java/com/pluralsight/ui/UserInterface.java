@@ -54,7 +54,24 @@ public class UserInterface {
             System.out.println("3) Add Garlic Knots");
             System.out.println("4) Checkout");
             System.out.println("0) Cancel Order");
+
+            int choice = readInt("Choose an option: ");
+            // based on the choices the switch cases call each methoss
+            switch (choice) {
+                case 1 -> processAddPizza();
+                case 2 -> processAddDrink();
+                case 3 -> processAddGarlicKnots();
+                case 4 -> ordering = !processCheckout();   // stay on this screen if checkout didn't finish
+                case 0 -> {
+                    UserOrder = null;
+                    System.out.println("Order cancelled.");
+                    ordering = false;
+                }
+                default -> System.out.println("Choose a correct option, please choose 0-4.");
+
+            }
         }
+    }
 
             // helps take in the input better
             // private method intended to be used only to call in the userInterface class
@@ -69,6 +86,6 @@ public class UserInterface {
                     }
                 }
             }
-        }
     }
 }
+
