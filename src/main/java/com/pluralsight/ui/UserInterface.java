@@ -1,7 +1,10 @@
 package com.pluralsight.ui;
 //importing all the models
+
 import com.pluralsight.models.*;
+
 import java.util.Scanner;
+
 public class UserInterface {
     // creating refrence variables
     private Scanner userScanner = new Scanner(System.in);
@@ -72,20 +75,39 @@ public class UserInterface {
             }
         }
     }
+    //  methods to be build
+    private void processAddPizza() {
+        System.out.println("Add Pizza: coming soon");
+    }
 
-            // helps take in the input better
-            // private method intended to be used only to call in the userInterface class
-            private int readInt (String prompt){
-                while (true) {
-                    System.out.print(prompt);
-                    String input = scanner.nextLine().trim();
-                    try {
-                        return Integer.parseInt(input);
-                    } catch (NumberFormatException e) {
-                        System.out.println("Please enter a number.");
-                    }
-                }
+    private void processAddDrink() {
+        System.out.println("Add Drink: coming soon");
+    }
+
+    private void processAddGarlicKnots() {
+        UserOrder.addItem(new GarlicKnots());
+        System.out.println("Garlic knots added!");
+    }
+
+    // returns true when the order is finished (confirmed or cancelled)
+    private boolean processCheckout() {
+        System.out.println("Checkout: coming soon");
+        return false;
+    }
+
+    // helps take in the input better
+    // private method intended to be used only to call in the userInterface class
+    private int readInt(String prompt) {
+        while (true) {
+            System.out.print(prompt);
+            String input =userScanner.nextLine().trim();
+            try {
+                return Integer.parseInt(input);
+            } catch (NumberFormatException e) {
+                System.out.println("Please enter a number.");
             }
+        }
     }
 }
+
 
