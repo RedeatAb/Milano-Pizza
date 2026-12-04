@@ -1,6 +1,7 @@
 package com.pluralsight.ui;
 
 import java.util.Scanner;
+import static com.pluralsight.ui.Colors.*;
 
 // Our helper for talking to the customer.
 // Every screen  asks questions through this class
@@ -38,27 +39,35 @@ public class InputHelper {
     // Shows a numbered menu and returns the customer's pick.
 
 
+    // Shows a numbered menu inside a box and returns the customer's pick.
+    // The menu starts at 1, so the screen subtracts 1 to find the item in its array.
     public static int chooseOption(String title, String[] options, boolean allowDone) {
-        // The menu starts at 1, so the screen subtracts 1 to find the item in its array.
-        System.out.println("\n" + title);
+        // top of the box: green line + bold title
+        boxTop(title);
+
+        // each option gets a gold number (i starts at 0, the menu starts at 1)
         for (int i = 0; i < options.length; i++) {
-            System.out.println((i + 1) + ") " + options[i]);
-        }
-        // If allowDone is true, a "0) Done" option is added so the customer can finish a list.
-        if (allowDone) {
-            System.out.println("0) Done");
+            boxOption(i + 1, options[i]);
         }
 
+        // If allowDone is true, a "0) Done" option is added so the customer can finish a list.
+        if (allowDone) {
+            boxOption(0, GRAY + "Done" + RESET);
+        }
+
+        // bottom of the box: red line
+        boxBottom();
+
+        // keep asking until we get a number that's actually on the menu
         while (true) {
             int choice = readInt("Choose: ");
             if (choice >= 1 && choice <= options.length) {
-                return choice;
+                return choice;   // a real menu option
             }
             if (allowDone && choice == 0) {
-                return 0;
+                return 0;        // the customer is done with this list
             }
-            System.out.println("Scusi! That's not on the menu, try again.");
+            System.out.println(RED + "Scusi! That's not on the menu, try again." + RESET);
         }
-
     }
 }
