@@ -28,6 +28,26 @@ public class InputHelper {
             System.out.println("Please type y or n.");
         }
     }
+    // Prints a numbered menu and keeps asking until the choice is valid (0 = done, if allowed)
+    public static int chooseOption(String title, String[] options, boolean allowDone) {
+        System.out.println("\n" + title);
+        for (int i = 0; i < options.length; i++) {
+            System.out.println((i + 1) + ") " + options[i]);
+        }
+        if (allowDone) {
+            System.out.println("0) Done");
+        }
+
+        while (true) {
+            int choice = readInt("Choose: ");
+            if (choice >= 1 && choice <= options.length) {
+                return choice;
+            }
+            if (allowDone && choice == 0) {
+                return 0;
+            }
+            System.out.println("Invalid choice, try again.");
+        }
 
 
 }
