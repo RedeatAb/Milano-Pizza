@@ -1,5 +1,6 @@
 package com.pluralsight.ui;
 import com.pluralsight.models.*;
+import java.util.ArrayList;
 
 // The Add Pizza screen: asks every question and returns the finished pizza
 public class PizzaScreen {
@@ -44,6 +45,57 @@ public class PizzaScreen {
             pizza.addTopping(topping);
             System.out.println(topping + " added.");
         }
+    }
+    // ===== CUSTOMIZE A SIGNATURE PIZZA =====
+    private void customizePizza(Pizza pizza) {
+        while (true) {
+            System.out.println("\nCurrent pizza:");
+            System.out.print(pizza.getSummary());
+
+            String[] options = {"Add toppings", "Remove a topping"};
+            int choice = InputHelper.chooseOption("Customize your pizza (0 when done):", options, true);
+
+            if (choice == 0) {
+                return;
+            } else if (choice == 1) {
+                int category = InputHelper.chooseOption("Which kind of topping?", CATEGORIES, false);
+                addToppings(pizza, CATEGORIES[category - 1], getOptionsFor(CATEGORIES[category - 1]));
+            } else {
+                removeTopping(pizza);
+            }
+        }
+    }
+
+    private void removeTopping(Pizza pizza) {
+        ArrayList<Topping> toppings = pizza.getToppings();
+        if (toppings.isEmpty()) {
+            System.out.println("This pizza has no toppings to remove.");
+            return;
+        }
+
+        // turn the toppings into a menu: "Extra pepperoni", "mozzarella", ...
+        String[] names = new String[toppings.size()];
+        for (int i = 0; i < toppings.size(); i++) {
+            names[i] = toppings.get(i).toString();
+        }
+
+        int choice = InputHelper.chooseOption("Remove which topping? (0 to keep them all)", names, true);
+        if (choice == 0) {
+            return;
+        }
+        String name = toppings.get(choice - 1).getName();
+        pizza.removeTopping(name);
+        System.out.println(name + " removed.");
+    }
+
+    private String[] getOptionsFor(String category) {
+        return switch (category) {
+            case "Meats" -> Menu.MEATS;
+            case "Cheeses" -> Menu.CHEESES;
+            case "Sauces" -> Menu.SAUCES;
+            case "Sides" -> Menu.SIDES;
+            default -> Menu.REGULAR_TOPPINGS;
+        };
     }
     // Builds the right kind of Topping for the category
     private Topping createTopping(String category, String name, boolean extra) {
