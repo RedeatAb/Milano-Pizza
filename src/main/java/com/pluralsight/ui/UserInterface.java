@@ -7,6 +7,7 @@ public class UserInterface {
     // creating refrence variables
     private Order userOrder;
     private PizzaScreen pizzaScreen = new PizzaScreen();
+    private DrinkScreen drinkScreen = new DrinkScreen();
 
 
     //creating the HomeScreen
@@ -53,7 +54,10 @@ public class UserInterface {
                     userOrder.addItem(pizzaScreen.buildPizza());
                     System.out.println("Pizza added to your order!");
                 }
-                case 2 -> System.out.println("Add Drink: coming soon");
+                case 2 -> {
+                    userOrder.addItem(drinkScreen.buildDrink());
+                    System.out.println("Drink added to your order!");
+                }
                 case 3 -> {
                     userOrder.addItem(new GarlicKnots());
                     System.out.println("Garlic knots added!");
