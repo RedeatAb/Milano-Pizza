@@ -9,4 +9,10 @@ public class PizzaScreen {
         // 1. crust
         int crustChoice = InputHelper.chooseOption("Select your crust:", Menu.CRUSTS, false);
         String crust = Menu.CRUSTS[crustChoice - 1];
+        // 2. size
+        int sizeChoice = InputHelper.chooseOption("Pizza size:", Menu.SIZE_NAMES, false);
+        int size = Menu.SIZES[sizeChoice - 1];
+
+        Pizza pizza = new Pizza(size, crust);
+
 }
