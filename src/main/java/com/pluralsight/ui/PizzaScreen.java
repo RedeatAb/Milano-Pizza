@@ -12,29 +12,47 @@ public class PizzaScreen {
     private static final String[] CATEGORIES = {"Meats", "Cheeses", "Other toppings", "Sauces", "Sides"};
 
     public Pizza buildPizza() {
-        System.out.println("\n========== BUILD YOUR PIZZA ==========");
+        System.out.println("\n========== ADD A PIZZA ==========");
+        int type = InputHelper.chooseOption("What would you like?", PIZZA_TYPES, false);
 
+        Pizza pizza;
+        if (type == 1) {
+            pizza = buildCustomPizza();
+        } else {
+            if (type == 2) {
+                pizza = new MargheritaPizza();
+            } else {
+                pizza = new VeggiePizza();
+            }
+            customizePizza(pizza);
+        }
+
+        // stuffed crust is asked for every pizza
+        pizza.setStuffedCrust(InputHelper.readYesNo("Would you like the pizza with stuffed crust?"));
+
+        System.out.println("\nYour pizza:");
+        System.out.print(pizza.getSummary());
+        return pizza;
+    }
+
+    // ===== BUILD YOUR OWN =====
+    private Pizza buildCustomPizza() {
         // 1. crust
         int crustChoice = InputHelper.chooseOption("Select your crust:", Menu.CRUSTS, false);
         String crust = Menu.CRUSTS[crustChoice - 1];
+
         // 2. size
         int sizeChoice = InputHelper.chooseOption("Pizza size:", Menu.SIZE_NAMES, false);
         int size = Menu.SIZES[sizeChoice - 1];
 
         Pizza pizza = new Pizza(size, crust);
+
         // 3. toppings, one category at a time
         addToppings(pizza, "Meats", Menu.MEATS);
         addToppings(pizza, "Cheeses", Menu.CHEESES);
         addToppings(pizza, "Other toppings", Menu.REGULAR_TOPPINGS);
         addToppings(pizza, "Sauces", Menu.SAUCES);
         addToppings(pizza, "Sides", Menu.SIDES);
-
-        // 4. stuffed crust
-        pizza.setStuffedCrust(InputHelper.readYesNo("Would you like the pizza with stuffed crust?"));
-
-        // 5. show it
-        System.out.println("\nYour pizza:");
-        System.out.print(pizza.getSummary());
         return pizza;
     }
     // Lets the user pick as many toppings from one category as they want

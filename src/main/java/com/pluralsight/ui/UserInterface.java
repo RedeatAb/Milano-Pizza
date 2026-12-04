@@ -32,7 +32,7 @@ public class UserInterface {
                 default -> System.out.println("Invalid option, please choose 1 or 0.");
             }
         }
-        System.out.println("Thanks for visiting PIZZA-licious. Goodbye!");
+        System.out.println("Grazie, for visting Milano Pizza. Ciao!");
     }
     // ===== ORDER SCREEN =====
     private void showOrderScreen() {
