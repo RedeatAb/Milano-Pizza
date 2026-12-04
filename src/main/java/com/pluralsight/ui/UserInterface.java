@@ -4,9 +4,12 @@ package com.pluralsight.ui;
 import com.pluralsight.models.*;
 import java.util.ArrayList;
 
+// Runs the Home screen and the Order screen.
+
 public class UserInterface {
-    // creating refrence variables
+    // the customer's current order
     private Order userOrder;
+    // one object for each screen
     private PizzaScreen pizzaScreen = new PizzaScreen();
     private DrinkScreen drinkScreen = new DrinkScreen();
     private GarlicKnotsScreen garlicKnotsScreen = new GarlicKnotsScreen();
@@ -15,6 +18,7 @@ public class UserInterface {
 
     //creating the HomeScreen
     public void display() {
+        // keeps showing the home menu until the user chooses 0 to exit
         boolean running = true;
 
         while (running) {
@@ -27,13 +31,13 @@ public class UserInterface {
             switch (choice) {
                 case 1 -> showOrderScreen();
                 case 0 -> running = false;
-                default -> System.out.println("Invalid option, please choose 1 or 0.");
+                default -> System.out.println("Scusi! That's not an option. Please choose 1 or 0.");
             }
         }
-        System.out.println("Grazie, for visting Milano Pizza. Ciao!");
+        System.out.println("Grazie mille for visiting Milano Pizza! Arrivederci");
     }
 
-        // ===== BANNER (Italian flag colors) =====
+        // added italian falg colors
         private void printBanner() {
             String green = "\u001B[32m";
             String white = "\u001B[97m";
@@ -56,9 +60,8 @@ public class UserInterface {
 
     // ===== ORDER SCREEN =====
     private void showOrderScreen() {
-        userOrder = new Order();
         // every new order starts with an empty cart
-
+        userOrder = new Order();
 
         boolean ordering = true;
 
@@ -74,37 +77,45 @@ public class UserInterface {
 
             switch (choice) {
                 case 1 -> {
+                    // the pizza screen
+                    //returns finished pizza
                     userOrder.addItem(pizzaScreen.buildPizza());
-                    System.out.println("Pizza added to your order!");
+                    System.out.println("Perfetto! Your pizza is added to the order");
                 }
                 case 2 -> {
+                    //drink screen takes size and flavor
+                    //returns drink
                     userOrder.addItem(drinkScreen.buildDrink());
                     System.out.println("Drink added to your order!");
                 }
                 case 3 -> {
+                    //knots screen
+                    //returns list
                     ArrayList<GarlicKnots> knots = garlicKnotsScreen.buildGarlicKnots();
                     for (GarlicKnots knot : knots) {
                         userOrder.addItem(knot);
                     }
                     if (!knots.isEmpty()) {
-                        System.out.println(knots.size() + " order(s) of garlic knots added!");
+                        System.out.println("Delizioso! " + knots.size() + " garlic knots added!");
                     }
                 }
-                case 4 -> ordering = !processCheckout();   // stay here if checkout didn't finish
+                // checkout returns true when finished,
+                //false if its not finished and stay on this screen
+                case 4 -> ordering = !processCheckout();
                 case 0 -> {
                     userOrder = null;
-                    System.out.println("Order cancelled.");
+                    System.out.println("No problem, your order was cancelled. Ciao!");
                     ordering = false;
                 }
-                default -> System.out.println("Invalid option, please choose 0-4.");
+                default -> System.out.println("Scusi! That's not an option. Please choose 0-4.");
             }
         }
     }
-
+    // shows every item
     private void printCurrentOrder() {
-        System.out.println("\n---------- YOUR ORDER ----------");
+        System.out.println("\n------ IL TUO ORDINE · Your Order ------");
         if (userOrder.getItems().isEmpty()) {
-            System.out.println("(no items yet)");
+            System.out.println("(Your order is empty. Let's add something buono!)");
         } else {
             System.out.print(userOrder.getSummary());   // newest item is listed last
         }
@@ -113,7 +124,7 @@ public class UserInterface {
 
 
 
-// returns true when the order is finished (confirmed or cancelled)
+// returns true when the order is finished
     private boolean processCheckout() {
         boolean finished = checkoutScreen.checkout(userOrder);
         if (finished) {
