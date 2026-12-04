@@ -11,7 +11,7 @@ public class GarlicKnots implements Priceable {
     //summary gets out price constant
     @Override
     public String getSummary(){
-        return String.format("$%.2f%n" , getPrice());
+        return String.format("Garlic Knots $%.2f%n" , getPrice());
 
     }
 }

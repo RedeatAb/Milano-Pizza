@@ -3,7 +3,7 @@ package com.pluralsight.models;
 public class Drink implements Priceable {
     private String size;
     private String flavor;
-    public Drink(String flavor ,String size){
+    public Drink(String size,String flavor){
         this.size = size;
         this.flavor = flavor;
     }

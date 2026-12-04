@@ -56,7 +56,7 @@ public class Pizza implements Priceable {
     //gets the size name determined by the size
     public String getSizeName() {
         if (size == 8) {
-            return "Personal 8inch";
+            return "Personal 8 inch";
         }
         else if (size == 12) {
             return "Meduim 12 inch";
