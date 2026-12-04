@@ -35,20 +35,40 @@ public class UserInterface {
         }
     }
 
+    // shows the order screen
+    private void showOrderScreen() {
+        boolean ordering = true;
 
-        // helps take in the input better
-        // private method intented to be used onlu in the userInterface class
-        private int readInt(String prompt) {
-            while (true) {
-                System.out.print(prompt);
-                Scanner scanner;
-                String input = scanner.nextLine().trim();
-                try {
-                    return Integer.parseInt(input);
-                } catch (NumberFormatException e) {
-                    System.out.println("Please enter a number.");
+        while (ordering) {
+            System.out.println("\n---------- YOUR ORDER ----------");
+            // goes to check if userorder isempty
+            // this means the array list of order class should not be empty
+            if (UserOrder.getItems().isEmpty()) {
+                System.out.println("(no items yet)");
+            } else {
+                System.out.print(UserOrder.getSummary());   // newest item is listed last
+            }
+            System.out.println("--------------------------------");
+            System.out.println("1) Add Pizza");
+            System.out.println("2) Add Drink");
+            System.out.println("3) Add Garlic Knots");
+            System.out.println("4) Checkout");
+            System.out.println("0) Cancel Order");
+        }
+
+            // helps take in the input better
+            // private method intended to be used only to call in the userInterface class
+            private int readInt (String prompt){
+                while (true) {
+                    System.out.print(prompt);
+                    String input = scanner.nextLine().trim();
+                    try {
+                        return Integer.parseInt(input);
+                    } catch (NumberFormatException e) {
+                        System.out.println("Please enter a number.");
+                    }
                 }
             }
         }
-
+    }
 }
