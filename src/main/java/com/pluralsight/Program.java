@@ -1,5 +1,7 @@
 package com.pluralsight;
 import com.pluralsight.models.*;
+import com.pluralsight.ui.*;
+
 public class Program {
     public static void main(String[] args) {
 
@@ -31,7 +33,7 @@ public class Program {
         System.out.print(knots.getSummary());
 
 
-        */
+
 
         Order order = new Order();
         System.out.println("Empty order valid? " + order.isValid());   // false
@@ -45,6 +47,12 @@ public class Program {
 
         System.out.println("Valid now? " + order.isValid());          // true
         System.out.println(order.getSummary());
+
+        UserInterface ui = new UserInterface();
+        ui.display();
+
+        */
+
 
 
 
