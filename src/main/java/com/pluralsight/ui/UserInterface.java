@@ -108,6 +108,16 @@ public class UserInterface {
             }
         }
     }
+    private boolean readYesNo(String prompt) {
+        while (true) {
+            System.out.print(prompt + " (y/n): ");
+            String input = userScanner.nextLine().trim().toLowerCase();
+            if (input.equals("y") || input.equals("yes")) return true;
+            if (input.equals("n") || input.equals("no")) return false;
+            System.out.println("Please type y or n.");
+        }
+    }
+
 }
 
 
