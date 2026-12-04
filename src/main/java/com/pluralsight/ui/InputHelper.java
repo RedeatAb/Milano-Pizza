@@ -49,5 +49,5 @@ public class InputHelper {
             System.out.println("Invalid choice, try again.");
         }
 
-
+    }
 }
